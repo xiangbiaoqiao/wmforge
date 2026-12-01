@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wmforge"
+version = "0.1.0"
+description = "Unified watermark removal orchestrator for images, videos and Live Photos"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "opencv-python-headless>=4.9",
+  "Pillow>=10.0",
+  "imageio-ffmpeg>=0.5",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[tool.setuptools]
+package-dir = {wmforge = "."}
+packages = ["wmforge"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
